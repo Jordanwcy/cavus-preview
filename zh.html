@@ -17,6 +17,8 @@
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:#FFFFFF;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;}
   #fibre3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+  /* single-column layouts have no empty column for the fibre: keep it as a faint backdrop so text stays readable */
+  @media (max-width:860px){#fibre3d{opacity:.16;}}
   .wrap{max-width:1120px;margin:0 auto;padding:0 32px;position:relative;z-index:1;}
   a{color:inherit;}
   ::selection{background:var(--ink);color:#fff;}
