@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解决方案 — 空芯光子设计工具</title>
+<meta name="description" content="四个在浏览器里运行的空芯光纤工具：设计光纤、模拟接头、计算链路，并查看更低时延对 AI 集群的影响。无需注册。">
+<meta property="og:title" content="在浏览器里设计一条空芯光纤链路">
+<meta property="og:description" content="空芯光子的四个工具：光纤设计、接头模型、链路规格和 AI 集群孪生模型。打开，改一个数字，看结果。">
+<meta property="og:image" content="https://cavusphotonics.com/assets/solution/og.jpg">
+<meta property="og:url" content="https://cavusphotonics.com/solution-zh.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/cavus-favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0A1B2E;--muted:#66788A;--gold:#B8891F;--rule:#0A1B2E;--hair:#D8DEE4;--wash:#F5F7F9;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Instrument Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  a{color:inherit;}
+  ::selection{background:var(--ink);color:#fff;}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:26px 0;gap:16px;}
+  .lockup{display:flex;align-items:center;gap:14px;text-decoration:none;}
+  .markimg{height:64px;width:auto;display:block;}
+  .words{display:flex;flex-direction:column;gap:2px;}
+  .words .zh{font-size:12px;font-weight:500;letter-spacing:7px;}
+  .words .n{font-size:16px;font-weight:600;letter-spacing:6px;}
+  .words .s{font-size:9.5px;letter-spacing:5px;color:var(--gold);}
+  nav{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end;}
+  nav a{text-decoration:none;} nav a:hover{color:var(--gold);} nav a.on{color:var(--ink);border-bottom:1.5px solid var(--gold);padding-bottom:2px;}
+
+  .rule{border:none;border-top:2px solid var(--rule);}
+  .rule.thin{border-top:1px solid var(--hair);}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+
+  .hero{padding:64px 0 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .hero h1{font-weight:700;font-size:clamp(38px,5vw,68px);line-height:1.04;letter-spacing:-2px;margin-top:20px;}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p{color:var(--muted);margin-top:22px;max-width:46ch;}
+  .hero p b{color:var(--ink);font-weight:600;}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;}
+  .btn{display:inline-block;font-family:var(--mono);font-size:14px;padding:15px 26px;text-decoration:none;border:1.5px solid var(--ink);transition:background .15s,color .15s,border-color .15s;}
+  .btn.solid{background:var(--ink);color:#fff;}
+  .btn.solid:hover{background:#1D3550;}
+  .btn:hover{border-color:var(--gold);color:var(--gold);}
+  .btn.solid:hover{color:#fff;border-color:#1D3550;}
+  .facts{font-family:var(--mono);font-size:11.5px;letter-spacing:1px;color:var(--muted);margin-top:18px;}
+  .facts span{white-space:nowrap;} .facts span+span::before{content:"·";margin:0 10px;color:var(--hair);}
+
+  .frame{border:1.5px solid var(--rule);background:#fff;display:block;text-decoration:none;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+  .frame .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--hair);background:var(--wash);font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.5px;}
+  .frame .bar i{width:8px;height:8px;border-radius:50%;background:var(--hair);display:block;}
+  .frame .bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;}
+  a.frame:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(10,27,46,.13);}
+  a.frame:focus-visible,.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  .steps a{padding:26px 22px 24px;border-left:1px solid var(--hair);text-decoration:none;display:block;transition:background .15s;}
+  .steps a:first-child{border-left:none;padding-left:0;}
+  .steps a:hover{background:var(--wash);}
+  .steps .no{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:1px;}
+  .steps h3{font-size:19px;font-weight:600;letter-spacing:-.3px;margin-top:8px;}
+  .steps p{font-size:14px;color:var(--muted);margin-top:4px;}
+
+  section{padding:76px 0;}
+  h2{font-weight:700;font-size:clamp(28px,3.6vw,44px);letter-spacing:-1.2px;line-height:1.1;}
+  .lead{color:var(--muted);margin-top:16px;max-width:60ch;}
+
+  .tool{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:60px 0;border-top:1px solid var(--hair);}
+  .tool:first-of-type{border-top:none;}
+  .tool.flip .shot{order:2;}
+  .tool .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+  .tool h3{font-size:clamp(24px,2.8vw,34px);font-weight:700;letter-spacing:-.8px;line-height:1.15;margin-top:10px;}
+  .tool .what{color:var(--muted);margin-top:14px;max-width:48ch;}
+  .io{margin-top:22px;border-top:1px solid var(--hair);}
+  .io div{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:15px;}
+  .io dt,.io .k{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding-top:3px;}
+  .tool .cta{margin-top:24px;align-items:center;}
+  .tool .meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.5px;}
+
+  .honest{background:var(--ink);color:#fff;padding:64px 0;}
+  .honest .grid{display:grid;grid-template-columns:320px 1fr;gap:56px;}
+  .honest .kick{color:#9FB0C2;}
+  .honest h2{margin-top:14px;}
+  .honest ul{list-style:none;border-top:1px solid rgba(255,255,255,.18);}
+  .honest li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18);display:grid;grid-template-columns:150px 1fr;gap:20px;font-size:15.5px;color:#D5DEE7;}
+  .honest li b{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#E3C070;font-weight:500;padding-top:3px;}
+
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:1px solid var(--rule);}
+  .who div{padding:28px 28px 30px;border-left:1px solid var(--hair);}
+  .who div:first-child{border-left:none;padding-left:0;}
+  .who h3{font-size:20px;font-weight:600;letter-spacing:-.3px;}
+  .who p{font-size:15px;color:var(--muted);margin-top:8px;}
+  .who a{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px;}
+  .who a:hover{color:var(--gold);}
+
+  .close{padding:80px 0 88px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;}
+  .close h2{max-width:16ch;}
+  .close p{color:var(--muted);margin-top:14px;max-width:46ch;}
+  footer{padding:24px 0 44px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted);}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .rv.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none;} html{scroll-behavior:auto;} a.frame:hover{transform:none;}}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:36px;padding:44px 0;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .steps a{padding-left:0;border-left:none;border-top:1px solid var(--hair);}
+    .steps a:nth-child(-n+2){border-top:none;}
+    .steps a:nth-child(even){padding-left:20px;border-left:1px solid var(--hair);}
+    .tool{grid-template-columns:1fr;gap:26px;padding:44px 0;}
+    .tool.flip .shot{order:0;}
+    .honest .grid{grid-template-columns:1fr;gap:28px;}
+    .who{grid-template-columns:1fr;}
+    .who div{border-left:none;padding-left:0;border-top:1px solid var(--hair);}
+    .who div:first-child{border-top:none;}
+    .close{grid-template-columns:1fr;gap:26px;padding:56px 0;}
+    section{padding:56px 0;}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 22px;}
+    header{flex-wrap:wrap;}
+    nav{gap:14px;justify-content:flex-start;}
+    .markimg{height:52px;}
+    .honest li{grid-template-columns:1fr;gap:4px;}
+    .io div{grid-template-columns:1fr;gap:2px;}
+    .btn{padding:14px 20px;font-size:13px;}
+  }
+
+  /* zh typography: same layout, CJK tracking and measures */
+  body{line-height:1.75;}
+  .kick,nav,.tool .tag,.io .k,.honest li b{text-transform:none;}
+  .hero h1{letter-spacing:0;line-height:1.2;} h2,.tool h3{letter-spacing:0;line-height:1.3;}
+  .hero p{max-width:25em;} .lead{max-width:32em;} .tool .what{max-width:26em;} .close h2{max-width:none;} .close p{max-width:26em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="lockup" href="zh.html">
+      <img src="assets/cavus-mark-trans-forlight.svg" alt="空芯光子" class="markimg">
+      <span class="words"><span class="zh">空芯光子</span><span class="n">CAVUS</span><span class="s">PHOTONICS</span></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="zh.html">公司</a>
+      <a href="solution-zh.html" class="on" aria-current="page">解决方案</a>
+      <a href="#tools">试用工具</a>
+      <a href="solution.html" style="color:var(--gold);">EN</a>
+    </nav>
+  </header>
+  <hr class="rule">
+
+  <div class="hero">
+    <div>
+      <span class="kick">解决方案 · 四个设计工具 · 浏览器直接打开</span>
+      <h1>先设计链路，<br><em>再动手建设。</em></h1>
+      <p>空芯光纤让光在空气中传输，比玻璃<b>快约 32%</b>。它在您的线路上是否划算，取决于光纤本身、与现有网络的接头，以及两端的业务负载。我们为每一项都做了模型，现在就可以运行。</p>
+      <div class="cta">
+        <a class="btn solid" href="#tools">试用工具 ↓</a>
+        <a class="btn" href="spec.html?lang=zh">从链路规格开始 ↗</a>
+      </div>
+      <div class="facts"><span>无需注册</span><span>无需安装</span><span>每个约一分钟</span></div>
+    </div>
+    <a class="frame" href="fab.html?lang=zh" aria-label="打开光纤设计引擎 CavusFab">
+      <div class="bar"><i></i><i></i><i></i><span>cavusphotonics.com/fab.html</span></div>
+      <img src="assets/solution/fab.jpg" width="1600" height="1000" alt="CavusFab 界面：空芯光纤的三维横截面、几何参数滑杆，以及 0.091 dB/km 的预测损耗">
+    </a>
+  </div>
+
+  <div class="steps rv">
+    <a href="#spec"><span class="no">01 · 描述</span><h3>CavusSpec</h3><p>输入线路、业务和预算，得到数量清单以及损耗和时延预算。</p></a>
+    <a href="#fab"><span class="no">02 · 设计</span><h3>CavusFab</h3><p>选择光纤几何结构，查看它在哪里透光、能弯到多小。</p></a>
+    <a href="#sim"><span class="no">03 · 连接</span><h3>CavusSim</h3><p>模拟空芯光纤与您现有玻璃光纤之间的接头。</p></a>
+    <a href="#compute"><span class="no">04 · 验证</span><h3>算力孪生模型</h3><p>查看更低时延对两个机房之间 GPU 利用率的影响。</p></a>
+  </div>
+
+  <section id="tools">
+    <span class="kick">工具</span>
+    <h2 style="margin-top:14px;">一套流程，四个今天就能运行的工具。</h2>
+    <p class="lead">每个工具回答工程师在决定采用空芯链路之前会问的一个问题。打开一个，改一个数字，看结果怎么变。</p>
+
+    <div class="tool rv" id="spec" style="margin-top:28px;">
+      <a class="frame shot" href="spec.html?lang=zh" aria-label="打开 CavusSpec">
+        <div class="bar"><i></i><i></i><i></i><span>cavusphotonics.com/spec.html</span></div>
+        <img loading="lazy" src="assets/solution/spec.jpg" width="1600" height="1000" alt="CavusSpec 界面：一条 100 米的主干信道，需订购 2,400 米光缆，信道损耗 0.74 dB">
+      </a>
+      <div>
+        <span class="tag">01 · 描述链路</span>
+        <h3>CavusSpec：从需求到工厂可以照做的规格书。</h3>
+        <p class="what">描述一项布线工程，或贴上招标文件里的条款。只要距离长到值得考虑空芯光纤，就会把玻璃光纤和空芯光纤并排比较。</p>
+        <div class="io">
+          <div><span class="k">您输入</span><span>线缆类型、链路数量、路由长度、连接器、应用</span></div>
+          <div><span class="k">您得到</span><span>数量清单、损耗和时延预算、工程检查项，以及 PDF 格式的招标规格书和生产单</span></div>
+          <div><span class="k">从这里开始</span><span>先选第一个预设（机房主干），再选 40 公里两地互联的预设</span></div>
+        </div>
+        <div class="cta"><a class="btn solid" href="spec.html?lang=zh">打开 CavusSpec ↗</a><span class="meta">简体中文 · English</span></div>
+      </div>
+    </div>
+
+    <div class="tool flip rv" id="fab">
+      <a class="frame shot" href="fab.html?lang=zh" aria-label="打开 CavusFab">
+        <div class="bar"><i></i><i></i><i></i><span>cavusphotonics.com/fab.html</span></div>
+        <img loading="lazy" src="assets/solution/fab.jpg" width="1600" height="1000" alt="CavusFab 界面：三维光纤横截面，以及管数、膜厚和芯半径的滑杆">
+      </a>
+      <div>
+        <span class="tag">02 · 设计光纤</span>
+        <h3>CavusFab：把玻璃改动零点几微米，看会发生什么。</h3>
+        <p class="what">从一根已发表的纪录光纤开始。拖动膜厚、芯径或管数，传输窗口、损耗估算和弯曲极限会同步更新。优化器会替您搜索约 4,000 种几何结构。</p>
+        <div class="io">
+          <div><span class="k">您输入</span><span>管数、膜厚、芯半径、管径、波长</span></div>
+          <div><span class="k">您得到</span><span>传输窗口、损耗估算、弯曲半径、可制造性检查，以及 PDF 格式的光纤规格和拉丝配方</span></div>
+          <div><span class="k">从这里开始</span><span>先选 DNANF 预设，再拖动「膜厚 t」</span></div>
+        </div>
+        <div class="cta"><a class="btn solid" href="fab.html?lang=zh">打开 CavusFab ↗</a><span class="meta">简体中文 · English</span></div>
+      </div>
+    </div>
+
+    <div class="tool rv" id="sim">
+      <a class="frame shot" href="sim.html" aria-label="打开 CavusSim">
+        <div class="bar"><i></i><i></i><i></i><span>cavusphotonics.com/sim.html</span></div>
+        <img loading="lazy" src="assets/solution/sim.jpg" width="1600" height="1000" alt="CavusSim 界面：两根光纤对接的三维视图，预测插入损耗 0.27 dB">
+      </a>
+      <div>
+        <span class="tag">03 · 接入您的网络</span>
+        <h3>CavusSim：接头决定链路能不能用。</h3>
+        <p class="what">把空芯光纤直接对接到标准光纤上，大约损失 2 dB。用对了适配方案，可以降到零点几 dB。选两种光纤和一种适配方案，再加上真实装配线会出现的对准偏差。</p>
+        <div class="io">
+          <div><span class="k">您输入</span><span>两种光纤、适配方案、横向偏移、倾角、间隙</span></div>
+          <div><span class="k">您得到</span><span>预测插入损耗、四种适配方案的容差曲线，以及 PDF 格式的接头规格</span></div>
+          <div><span class="k">从这里开始</span><span>先点「Direct butt」，再点「Matched taper」，然后拖动「Lateral offset」</span></div>
+        </div>
+        <div class="cta"><a class="btn solid" href="sim.html">打开 CavusSim ↗</a><span class="meta">目前只有英文界面</span></div>
+      </div>
+    </div>
+
+    <div class="tool flip rv" id="compute">
+      <a class="frame shot" href="story.html?s=4" aria-label="打开算力孪生模型">
+        <div class="bar"><i></i><i></i><i></i><span>cavusphotonics.com/story.html</span></div>
+        <img loading="lazy" src="assets/solution/compute.jpg" width="1600" height="1000" alt="算力孪生模型界面：两个机房的三维视图，由一条光纤相连，蓝色方块代表 GPU">
+      </a>
+      <div>
+        <span class="tag">04 · 验证价值在哪里</span>
+        <h3>算力孪生模型：两个机房，一个集群，任意距离。</h3>
+        <p class="what">当两栋楼里的 GPU 一起训练同一个模型时，每一步都要等它们之间的链路。设定距离，在玻璃光纤和空芯光纤之间切换，看 GPU 空等多久。</p>
+        <div class="io">
+          <div><span class="k">您输入</span><span>距离、光纤类型、光模块等级、每步计算时间</span></div>
+          <div><span class="k">您得到</span><span>每步时间、GPU 利用率，以及可修改的电力和算力回收估算</span></div>
+          <div><span class="k">从这里开始</span><span>先设 100 公里，再把「玻璃」切换成「空芯」</span></div>
+        </div>
+        <div class="cta"><a class="btn solid" href="story.html?s=4">打开算力孪生模型 ↗</a><span class="meta">简体中文</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="honest">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <span class="kick">使用任何数字之前请先阅读</span>
+        <h2>这些工具是什么，不是什么。</h2>
+      </div>
+      <ul class="rv">
+        <li><b>它们是什么</b><span>根据已发表的物理规律建立的工程模型，并以已发表的纪录光纤和接头结果校准。</span></li>
+        <li><b>哪些是精确的</b><span>光纤在哪些波长透光。窗口位置由膜厚按薄膜物理决定。</span></li>
+        <li><b>哪些是估算</b><span>损耗的绝对值，以及算力孪生模型里的所有金额。设计离校准光纤越远，误差越大。</span></li>
+        <li><b>还没做的</b><span>我们还没有用自己的实测数据检验这些模型。真实接头的台架测量将在 2027 年开始，结果会和预测值并排公布。</span></li>
+        <li><b>怎么用</b><span>用于初步估算和方案比较。导出的每一份文件都是草稿，需由工程师审核。</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <span class="kick">从哪里开始</span>
+    <h2 style="margin-top:14px;">选一个和您工作对应的工具。</h2>
+    <div class="who rv">
+      <div>
+        <h3>系统集成商和布线工程师</h3>
+        <p>您手上有一条线路，还有一份标书要回复。点几下就能得到数量清单、损耗预算和文件。</p>
+        <a href="spec.html?lang=zh">打开 CavusSpec ↗</a>
+      </div>
+      <div>
+        <h3>数据中心和 AI 基础设施团队</h3>
+        <p>您在决定两个机房可以相隔多远。选址之前，先看时延对利用率的影响。</p>
+        <a href="story.html?s=4">打开算力孪生模型 ↗</a>
+      </div>
+      <div>
+        <h3>光子学和光纤研究人员</h3>
+        <p>这些物理您比我们更懂。把模型推到极限，告诉我们它在哪里出错。</p>
+        <a href="fab.html?lang=zh">打开 CavusFab ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <div class="close">
+    <div>
+      <h2>试一试，然后告诉我们哪里不对。</h2>
+      <p>真正建网络、拉光纤的人来挑毛病，工具才会变好。如果哪个数字看起来不对，或者缺了您工作需要的功能，请告诉我们。</p>
+    </div>
+    <div class="cta" style="margin-top:0;">
+      <a class="btn solid" href="https://www.linkedin.com/in/jordanwongchiyung/">在领英上联系我们 ↗</a>
+      <a class="btn" href="zh.html">关于公司</a>
+    </div>
+  </div>
+
+  <hr class="rule thin">
+  <footer>
+    <span>© 2026 空芯光子 CAVUS PHOTONICS · 香港</span>
+    <span>CAVUS，拉丁语——「空」 · 空芯光子</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e => io.observe(e));
+})();
+</script>
+</body>
+</html>
