@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#0A1B2E;--muted:#66788A;--gold:#B8891F;--rule:#0A1B2E;--hair:#D8DEE4;
+  :root{--ink:#10263D;--muted:#42596F;--gold:#81520E;--rule:#B8CDDB;--hair:#CAD9E6;--paper:#F7FAFC;--frost:#EDF5FB;--bluewash:#E2EDF6;--brand:#255E92;--blue:#3479B8;--goldfill:#F0C060;--goldline:#A66A18;--shadow:0 16px 48px #234e7210;
     --mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;}
   *{box-sizing:border-box;margin:0;padding:0;}
   body{background:#FFFFFF;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;}
@@ -158,6 +158,23 @@
     #recchart circle{opacity:1;}
     #progress{display:none;}
   }
+  /* ---- frost theme (reference: prototype/assets/site.css) ---- */
+  html{background:var(--paper);}
+  body{background:linear-gradient(117deg,#FCFDFE 19%,#EDF5FB 100%) fixed;}
+  ::selection{background:var(--brand);color:#fff;}
+  .rule{border-top-width:1px;}
+  .hero h1 em{color:var(--brand);}
+  .btn{border:1px solid #799AB5;border-radius:3px;color:var(--brand);font-weight:600;background:transparent;}
+  .btn:hover{background:var(--bluewash);border-color:#799AB5;color:var(--brand);}
+  .btn.solid{background:var(--goldfill);color:var(--ink);border-color:transparent;}
+  .btn.solid:hover{background:#F6D083;color:var(--ink);border-color:transparent;}
+  :focus-visible{outline-color:var(--brand);}
+  .kao blockquote em,.bignums .v span{color:var(--brand);}
+  .hero .sub .tag{background:rgba(255,255,255,.94);border-color:var(--rule);border-radius:5px;box-shadow:var(--shadow);}
+  .chartbox{background:rgba(255,255,255,.94);border-radius:5px;box-shadow:var(--shadow);}
+  .tlrow:hover,.track:hover,.creedrow:hover{background:var(--frost);}
+  #progress{background:var(--goldfill);}
+  @media (max-width:520px){.tlrow:hover,.track:hover,.creedrow:hover{background:none;}}
 </style>
 </head>
 <body>
@@ -205,20 +222,20 @@
         right before it matters.</p>
         <div class="chartbox">
           <svg id="recchart" viewBox="0 0 700 225" role="img" aria-label="Hollow-core fibre loss records falling from 0.65 dB/km in 2019 to 0.04 dB/km in 2026, crossing the solid-silica floor in 2025">
-            <line x1="40" y1="109" x2="660" y2="109" stroke="#0A1B2E" stroke-width="1" stroke-dasharray="5 6" opacity="0.45"/>
-            <text x="42" y="101" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#66788A">solid silica floor ≈ 0.14 dB/km</text>
-            <polyline points="60,34 200,75 340,98 480,130 620,170" fill="none" stroke="#0A1B2E" stroke-width="2"/>
-            <g fill="#0A1B2E">
+            <line x1="40" y1="109" x2="660" y2="109" stroke="#255E92" stroke-width="1" stroke-dasharray="5 6" opacity="0.45"/>
+            <text x="42" y="101" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#42596F">solid silica floor ≈ 0.14 dB/km</text>
+            <polyline points="60,34 200,75 340,98 480,130 620,170" fill="none" stroke="#255E92" stroke-width="2"/>
+            <g fill="#255E92">
               <circle cx="60" cy="34" r="4"/><circle cx="200" cy="75" r="4"/><circle cx="340" cy="98" r="4"/>
-              <circle cx="480" cy="130" r="5"/><circle cx="620" cy="170" r="6" fill="#B8891F"/>
+              <circle cx="480" cy="130" r="5"/><circle cx="620" cy="170" r="6" fill="#F0C060" stroke="#A66A18" stroke-width="1.5"/>
             </g>
-            <g font-family="IBM Plex Mono,monospace" font-size="11" fill="#66788A" text-anchor="middle">
+            <g font-family="IBM Plex Mono,monospace" font-size="11" fill="#42596F" text-anchor="middle">
               <text x="60" y="18">~0.65</text><text x="200" y="59">0.28</text><text x="340" y="82">0.174</text>
-              <text x="480" y="114">0.091</text><text x="620" y="152" fill="#B8891F" font-weight="600">0.04</text>
+              <text x="480" y="114">0.091</text><text x="620" y="152" fill="#A66A18" font-weight="600">0.04</text>
               <text x="60" y="210">2019</text><text x="200" y="210">2020</text><text x="340" y="210">2022</text>
               <text x="480" y="210">2025</text><text x="620" y="210">2026</text>
             </g>
-            <text x="474" y="148" font-family="IBM Plex Mono,monospace" font-size="10" fill="#66788A" text-anchor="end">← hollow beats solid, first time</text>
+            <text x="474" y="148" font-family="IBM Plex Mono,monospace" font-size="10" fill="#42596F" text-anchor="end">← hollow beats solid, first time</text>
           </svg>
           <div class="cap">dB/km at 1550 nm · published records (NANF → DNANF → ST-HCF) · log scale</div>
         </div>
@@ -254,17 +271,17 @@
         <h2>A cross-section of the next decade.</h2>
         <div class="xsec">
           <svg viewBox="0 0 400 360" role="img" aria-label="Line drawing of a nested antiresonant hollow-core fibre cross-section">
-            <circle cx="200" cy="180" r="130" fill="none" stroke="#0A1B2E" stroke-width="1.4"/>
-            <g fill="none" stroke="#0A1B2E" stroke-width="1">
+            <circle cx="200" cy="180" r="130" fill="none" stroke="#255E92" stroke-width="1.4"/>
+            <g fill="none" stroke="#255E92" stroke-width="1">
               <circle cx="200" cy="108" r="34"/><circle cx="262" cy="144" r="34"/><circle cx="262" cy="216" r="34"/>
               <circle cx="200" cy="252" r="34"/><circle cx="138" cy="216" r="34"/><circle cx="138" cy="144" r="34"/>
             </g>
-            <g fill="none" stroke="#0A1B2E" stroke-width="0.8">
+            <g fill="none" stroke="#255E92" stroke-width="0.8">
               <circle cx="200" cy="89" r="15"/><circle cx="279" cy="135" r="15"/><circle cx="279" cy="225" r="15"/>
               <circle cx="200" cy="271" r="15"/><circle cx="121" cy="225" r="15"/><circle cx="121" cy="135" r="15"/>
             </g>
-            <circle cx="200" cy="180" r="38" fill="none" stroke="#B8891F" stroke-width="1.6" stroke-dasharray="5 5"/>
-            <circle cx="200" cy="180" r="4" fill="#B8891F"/>
+            <circle cx="200" cy="180" r="38" fill="none" stroke="#A66A18" stroke-width="1.6" stroke-dasharray="5 5"/>
+            <circle cx="200" cy="180" r="4" fill="#F0C060" stroke="#A66A18" stroke-width="1.2"/>
           </svg>
           <div class="notes">
             <b>hollow core</b> — air · n ≈ 1.0003 <span class="g">●</span><br>
@@ -368,7 +385,7 @@ if (THREE) {
 
   // Swiss ink wireframe: monochrome line-work, no glow, gold reserved for the core
   const fibre = new THREE.Group();
-  const L = 5.2, INK = 0x0A1B2E;
+  const L = 5.2, INK = 0x255E92;
   const shellMat = new THREE.MeshBasicMaterial({color:INK, transparent:true, opacity:0.045, side:THREE.DoubleSide});
   const tubeMat  = new THREE.MeshBasicMaterial({color:INK, transparent:true, opacity:0.09, side:THREE.DoubleSide});
   const ringMat  = new THREE.MeshBasicMaterial({color:INK});
@@ -398,7 +415,7 @@ if (THREE) {
     }
   }
   const core = new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,L*1.05,12),
-    new THREE.MeshBasicMaterial({color:0xB8891F}));
+    new THREE.MeshBasicMaterial({color:0xF0C060}));
   fibre.add(core);
   scene.add(fibre);
 

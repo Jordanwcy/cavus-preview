@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#0A1B2E;--muted:#66788A;--gold:#B8891F;--rule:#0A1B2E;--hair:#D8DEE4;--wash:#F5F7F9;
+  :root{--ink:#10263D;--muted:#42596F;--gold:#81520E;--rule:#B8CDDB;--hair:#CAD9E6;--paper:#F7FAFC;--frost:#EDF5FB;--bluewash:#E2EDF6;--brand:#255E92;--blue:#3479B8;--goldfill:#F0C060;--goldline:#A66A18;--shadow:0 16px 48px #234e7210;--wash:#EDF5FB;
     --mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Instrument Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif;}
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
@@ -134,6 +134,29 @@
     .io div{grid-template-columns:1fr;gap:2px;}
     .btn{padding:14px 20px;font-size:13px;}
   }
+
+
+  /* ---- frost theme (reference: prototype/assets/site.css) ---- */
+  html{background:var(--paper);}
+  body{background:linear-gradient(117deg,#FCFDFE 19%,#EDF5FB 100%) fixed;}
+  ::selection{background:var(--brand);color:#fff;}
+  .rule{border-top-width:1px;}
+  .hero h1 em{color:var(--brand);}
+  .btn{border:1px solid #799AB5;border-radius:3px;color:var(--brand);font-weight:600;background:transparent;}
+  .btn:hover{background:var(--bluewash);border-color:#799AB5;color:var(--brand);}
+  .btn.solid{background:var(--goldfill);color:var(--ink);border-color:transparent;}
+  .btn.solid:hover{background:#F6D083;color:var(--ink);border-color:transparent;}
+  :focus-visible{outline-color:var(--brand);}
+  nav a:hover,.who a:hover{color:var(--brand);}
+  nav a.on,.who a{border-bottom-color:var(--goldline);}
+  .frame{border:1px solid var(--rule);border-radius:5px;box-shadow:var(--shadow);}
+  a.frame:hover{box-shadow:0 20px 52px #234e7226;}
+  a.frame:focus-visible,.btn:focus-visible,nav a:focus-visible{outline-color:var(--brand);}
+  .honest{background:var(--bluewash);color:var(--ink);border-block:1px solid var(--hair);}
+  .honest .kick{color:var(--muted);}
+  .honest ul,.honest li{border-color:#B8CDDB;}
+  .honest li{color:var(--muted);}
+  .honest li b{color:var(--gold);}
 
   /* zh typography: same layout, CJK tracking and measures */
   body{line-height:1.75;}
