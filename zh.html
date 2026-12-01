@@ -166,7 +166,7 @@
       <img src="assets/cavus-mark-trans-forlight.svg" alt="空芯光子" class="markimg">
       <span class="words"><span class="zh">空芯光子</span><span class="n">CAVUS</span><span class="s">PHOTONICS</span></span>
     </a>
-    <span class="loc">香港 &nbsp;·&nbsp; <a href="index.html" style="color:var(--gold);text-decoration:none;">EN</a></span>
+    <span class="loc"><a href="solution.html" style="color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px;">设计工具</a> &nbsp;·&nbsp; 香港 &nbsp;·&nbsp; <a href="index.html" style="color:var(--gold);text-decoration:none;">EN</a></span>
   </header>
   <hr class="rule">
 
@@ -398,14 +398,14 @@ if (THREE) {
   scene.add(fibre);
 
   const KEYS = [
-    ['s-hero',    {fx: 0.67, y: 0.05, rx: Math.PI/2, rz: 0.0,  s: 0.86}],
-    ['s-origin',  {fx:-0.6,  y: 0.0,  rx: 0.5,       rz: 0.8,  s: 0.7 }],
-    ['s-record',  {fx: 0.62, y: 0.0,  rx: 0.45,      rz: 0.9,  s: 0.8 }],
-    ['s-window',  {fx:-0.64, y: 0.0,  rx: 0.85,      rz: 0.55, s: 0.7 }],
-    ['s-fibre',   {fx: 0.62, y: 0.0,  rx: 1.25,      rz: 0.35, s: 0.72}],
-    ['s-works',   {fx:-0.62, y: 0.0,  rx: 0.15,      rz: 1.45, s: 0.75}],
-    ['s-creed',   {fx: 0.6,  y: 0.0,  rx: 1.4,       rz: 0.2,  s: 0.6 }],
-    ['s-contact', {fx: 0.0,  y: 3.8,  rx: 0.3,       rz: 1.57, s: 0.4 }],
+    ['s-hero',    {fx: 0.67, y: 0.05, rx: Math.PI/2, rz: 0.0,  s: 0.86, o: 1}],
+    ['s-origin',  {fx:-0.6,  y: 0.0,  rx: 0.5,       rz: 0.8,  s: 0.7 , o: 1}],
+    ['s-record',  {fx: 0.62, y: 0.0,  rx: 0.45,      rz: 0.9,  s: 0.8 , o: 1}],
+    ['s-window',  {fx:-0.64, y: 0.0,  rx: 0.85,      rz: 0.55, s: 0.7 , o: 1}],
+    ['s-fibre',   {fx: 0.62, y: 0.0,  rx: 1.25,      rz: 0.35, s: 0.72, o: 1}],
+    ['s-works',   {fx:-0.62, y: 0.0,  rx: 0.15,      rz: 1.45, s: 0.75, o: 1}],
+    ['s-creed',   {fx: 0.6,  y: 0.0,  rx: 1.4,       rz: 0.2,  s: 0.6 , o: 1}],
+    ['s-contact', {fx:0.6,  y: 0.0,  rx: 0.3,       rz: 1.57, s: 0.4 , o: 0}],
   ];
   const state = {...KEYS[0][1]}; const target = {...KEYS[0][1]};
   function centres(){ return KEYS.map(([id,k]) => {
@@ -420,7 +420,7 @@ if (THREE) {
     const span = Math.max(1, b[0]-a[0]);
     let t = Math.min(1, Math.max(0, (focus - a[0]) / span));
     t = t*t*(3-2*t);
-    for (const k of ['fx','y','rx','rz','s']) target[k] = a[1][k] + (b[1][k]-a[1][k])*t;
+    for (const k of ['fx','y','rx','rz','s','o']) target[k] = a[1][k] + (b[1][k]-a[1][k])*t;
   }
   addEventListener('scroll', onScroll, {passive:true});
 
@@ -432,6 +432,7 @@ if (THREE) {
     fibre.position.set(state.fx * halfW * (narrow ? 0.72 : 1), state.y - (narrow ? 0.9 : 0), 0);
     fibre.scale.setScalar(state.s * fit);
     fibre.rotation.x = state.rx; fibre.rotation.z = state.rz;
+    canvas.style.opacity = (innerWidth <= 860 ? 0.16 : 1) * Math.max(0, Math.min(1, state.o));
     renderer.render(scene, cam);
   }
   function size(){
@@ -445,7 +446,7 @@ if (THREE) {
   function frame(now){
     lastFrame = now;
     const dt = Math.min(0.05, (now - t0)/1000); t0 = now;
-    for (const k of ['fx','y','rx','rz','s']) state[k] += (target[k]-state[k]) * Math.min(1, dt*5);
+    for (const k of ['fx','y','rx','rz','s','o']) state[k] += (target[k]-state[k]) * Math.min(1, dt*5);
     fibre.rotation.y += dt*0.22;
     apply();
     requestAnimationFrame(frame);
