@@ -163,6 +163,26 @@
   .kick,nav,.tool .tag,.io .k,.honest li b{text-transform:none;}
   .hero h1{letter-spacing:0;line-height:1.2;} h2,.tool h3{letter-spacing:0;line-height:1.3;}
   .hero p{max-width:25em;} .lead{max-width:32em;} .tool .what{max-width:26em;} .close h2{max-width:none;} .close p{max-width:26em;}
+  /* ---- header navigation: one pattern on every page, both languages ---- */
+  header{gap:20px;}
+  .topnav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;font-family:var(--sans);font-size:14.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);}
+  .topnav a{position:relative;padding:9px 12px;border-radius:3px;border-bottom:none;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .15s,background .15s;}
+  .topnav a:hover{color:var(--ink);}
+  .topnav a.on{color:var(--ink);border-bottom:none;padding-bottom:9px;}
+  .topnav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--goldline);}
+  .topnav .lang{display:inline-flex;margin:0 8px 0 12px;border:1px solid var(--rule);border-radius:3px;overflow:hidden;font-size:13px;line-height:1.4;}
+  .topnav .lang a,.topnav .lang span{padding:6px 11px;border-radius:0;}
+  .topnav .lang span{background:var(--bluewash);color:var(--ink);font-weight:600;}
+  .topnav .lang a:hover{background:var(--frost);}
+  .topnav a.navcta{padding:9px 16px;background:var(--goldfill);color:var(--ink);font-weight:600;}
+  .topnav a.navcta:hover{background:#F6D083;color:var(--ink);}
+  @media (max-width:760px){.topnav .hide-m{display:none;}}
+  @media (max-width:520px){
+    header{flex-wrap:wrap;}
+    .topnav{width:100%;justify-content:flex-start;gap:0;margin-left:-8px;}
+    .topnav a{padding:9px 8px;} .topnav a.on::after{left:8px;right:8px;}
+    .topnav .lang{margin-left:auto;margin-right:0;} .topnav a.navcta{display:none;}
+  }
 </style>
 </head>
 <body>
@@ -172,11 +192,12 @@
       <img src="assets/cavus-mark-trans-forlight.svg" alt="空芯光子" class="markimg">
       <span class="words"><span class="zh">空芯光子</span><span class="n">CAVUS</span><span class="s">PHOTONICS</span></span>
     </a>
-    <nav aria-label="主导航">
+    <nav class="topnav" aria-label="主导航">
       <a href="zh.html">公司</a>
       <a href="solution-zh.html" class="on" aria-current="page">解决方案</a>
-      <a href="#tools">试用工具</a>
-      <a href="solution.html" style="color:var(--gold);">EN</a>
+      <a class="hide-m" href="zh.html#s-contact">联系我们</a>
+      <span class="lang" role="group" aria-label="语言"><a href="solution.html" lang="en" hreflang="en">EN</a><span aria-current="true" lang="zh-Hans">中文</span></span>
+      <a class="navcta" href="#tools">试用工具</a>
     </nav>
   </header>
   <hr class="rule">
