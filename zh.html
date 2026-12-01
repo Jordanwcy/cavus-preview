@@ -425,24 +425,58 @@ if (THREE) {
   fibre.add(core);
   scene.add(fibre);
 
+  // The fibre lives in the free space beside the hero headline, then retires to the
+  // right edge as a faint mark. It never travels across the reading column.
   const KEYS = [
     ['s-hero',    {fx: 0.67, y: 0.05, rx: Math.PI/2, rz: 0.0,  s: 0.86, o: 1}],
-    ['s-01',      {fx:-0.62, y: 0.0,  rx: 0.45,      rz: 0.9,  s: 0.8 , o: 1}],
-    ['s-why',     {fx: 0.64, y: 0.0,  rx: 0.85,      rz: 0.55, s: 0.7 , o: 1}],
-    ['s-02',      {fx:-0.62, y: 0.0,  rx: 1.25,      rz: 0.35, s: 0.72, o: 1}],
-    ['s-03',      {fx: 0.62, y: 0.0,  rx: 0.15,      rz: 1.45, s: 0.75, o: 1}],
-    ['s-creed',   {fx:-0.6,  y: 0.0,  rx: 1.4,       rz: 0.2,  s: 0.6 , o: 1}],
-    ['s-kao',     {fx:-0.6,  y: 0.0,  rx: 0.3,       rz: 1.57, s: 0.5 , o: 0}],
-    ['s-contact', {fx:-0.6,  y: 0.0,  rx: 0.3,       rz: 1.57, s: 0.4 , o: 0}],
+    ['s-01',      {fx: 1.03,  y: 0.0,  rx: 1.2,       rz: 0.35, s: 0.58, o: 0.16}],
+    ['s-why',     {fx: 1.03,  y: 0.0,  rx: 0.85,      rz: 0.55, s: 0.58, o: 0.16}],
+    ['s-02',      {fx: 1.03,  y: 0.0,  rx: 1.25,      rz: 0.2,  s: 0.58, o: 0.16}],
+    ['s-03',      {fx: 1.03,  y: 0.0,  rx: 0.6,       rz: 0.8,  s: 0.58, o: 0.16}],
+    ['s-creed',   {fx: 1.03,  y: 0.0,  rx: 1.4,       rz: 0.2,  s: 0.58, o: 0.16}],
+    ['s-kao',     {fx: 1.0,  y: 0.0,  rx: 1.4,       rz: 0.2,  s: 0.7 , o: 0}],
+    ['s-contact', {fx: 1.0,  y: 0.0,  rx: 1.4,       rz: 0.2,  s: 0.7 , o: 0}],
   ];
+  function fitScale(){
+    const halfH = Math.tan(cam.fov*Math.PI/360) * cam.position.z, halfW = halfH * cam.aspect;
+    return Math.min(1, (Math.min(halfW, halfH) * (cam.aspect < 1 ? 0.34 : 0.5)) / 1.35);
+  }
+  // size and place the hero fibre from the real text: right of the longest headline line
+  function placeHero(){
+    const k = KEYS[0][1];
+    const h1 = document.querySelector('.hero h1'), sub = document.querySelector('.hero .sub p');
+    if (!h1 || innerWidth <= 860 || cam.aspect < 1) { k.fx = 0.67; k.y = 0.05; k.s = 0.86; return; }
+    let right = 0;
+    for (const el of [h1, sub]) { if (!el) continue;
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let tn;
+      while ((tn = w.nextNode())) { const r = document.createRange(); r.selectNodeContents(tn);
+        for (const box of r.getClientRects()) right = Math.max(right, box.right); } }
+    const xL = right + 40, xR = innerWidth - 24;
+    const halfH = Math.tan(cam.fov*Math.PI/360) * cam.position.z, wpp = 2*halfH/innerHeight;
+    const R = Math.max(70, Math.min((xR - xL)/2, innerHeight*0.29, 250));
+    const cx = Math.max(xL + R, (xL + xR)/2);
+    const top = h1.getBoundingClientRect().top + scrollY;
+    const cy = Math.min(Math.max(top + h1.offsetHeight/2, R + 96), Math.max(R + 96, innerHeight - R - 20));
+    // the tube points at the camera, so its near end looks bigger and sits further out than its
+    // far end: solve the scale from the near end, then keep the far end clear of the headline too
+    const z = cam.position.z, halfW = halfH*cam.aspect, Rw = R*wpp;
+    const S = z*Rw / (1.18*z + (L/2)*Rw), h = (L/2)*S, mN = z/(z - h), mF = z/(z + h);
+    const toX = px => (px/innerWidth*2 - 1) * halfW;
+    let x0 = toX(cx)/mN;
+    const farLeft = (x0 - 1.18*S)*mF;
+    if (farLeft < toX(xL)) x0 += (toX(xL) - farLeft)/mF;
+    k.fx = x0/halfW;
+    k.y = ((0.5 - cy/innerHeight) * 2*halfH)/mN;
+    k.s = S / fitScale();
+  }
   const state = {...KEYS[0][1]}; const target = {...KEYS[0][1]};
   function centres(){ return KEYS.map(([id,k]) => {
     const el = document.getElementById(id);
     return [el ? el.offsetTop + el.offsetHeight/2 : 0, k]; }); }
   function onScroll(){
     if (reduce) return;
-    const focus = scrollY + innerHeight*0.45;
     const cs = centres();
+    const focus = scrollY + Math.min(innerHeight*0.45, cs[0][0]);
     let a = cs[0], b = cs[0];
     for (let i=0;i<cs.length;i++){ if (cs[i][0] <= focus) a = cs[i]; b = cs[Math.min(i+1, cs.length-1)]; if (cs[i][0] > focus){ b = cs[i]; break; } }
     const span = Math.max(1, b[0]-a[0]);
@@ -466,9 +500,13 @@ if (THREE) {
   function size(){
     renderer.setSize(innerWidth, innerHeight, false);
     cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix();
+    placeHero(); onScroll();
     apply();
   }
   addEventListener('resize', size); size(); onScroll();
+  if (scrollY < 4) Object.assign(target, KEYS[0][1]);
+  Object.assign(state, target);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { placeHero(); if (scrollY < 4) Object.assign(target, KEYS[0][1]); else onScroll(); });
 
   let t0 = performance.now(), lastFrame = 0;
   function frame(now){
