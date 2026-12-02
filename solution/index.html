@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our solution — Cavus Photonics design tools</title>
+<meta name="description" content="Four browser tools for hollow-core fibre links: design the fibre, model the junction, size the link, and see what lower delay does to an AI cluster. No sign-up.">
+<meta property="og:title" content="Design a hollow-core fibre link in your browser">
+<meta property="og:description" content="Four tools from Cavus Photonics: fibre design, junction model, link specification and an AI-cluster twin. Open, change a number, see the result.">
+<meta property="og:image" content="https://cavusphotonics.com/assets/solution/og.jpg">
+<meta property="og:url" content="https://cavusphotonics.com/solution/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/cavus-favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#10263D;--muted:#42596F;--gold:#81520E;--rule:#B8CDDB;--hair:#CAD9E6;--paper:#F7FAFC;--frost:#EDF5FB;--bluewash:#E2EDF6;--brand:#255E92;--blue:#3479B8;--goldfill:#F0C060;--goldline:#A66A18;--shadow:0 16px 48px #234e7210;--wash:#EDF5FB;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#fff;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  a{color:inherit;}
+  ::selection{background:var(--ink);color:#fff;}
+
+  header{display:flex;align-items:center;justify-content:space-between;padding:26px 0;gap:16px;}
+  .lockup{display:flex;align-items:center;gap:14px;text-decoration:none;}
+  .markimg{height:64px;width:auto;display:block;}
+  .words{display:flex;flex-direction:column;gap:2px;}
+  .words .zh{font-size:12px;font-weight:500;letter-spacing:7px;}
+  .words .n{font-size:16px;font-weight:600;letter-spacing:6px;}
+  .words .s{font-size:9.5px;letter-spacing:5px;color:var(--gold);}
+  nav{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end;}
+  nav a{text-decoration:none;} nav a:hover{color:var(--gold);} nav a.on{color:var(--ink);border-bottom:1.5px solid var(--gold);padding-bottom:2px;}
+
+  .rule{border:none;border-top:2px solid var(--rule);}
+  .rule.thin{border-top:1px solid var(--hair);}
+  .kick{font-family:var(--mono);font-size:12px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+
+  .hero{padding:64px 0 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .hero h1{font-weight:700;font-size:clamp(38px,5vw,68px);line-height:1.04;letter-spacing:-2px;margin-top:20px;}
+  .hero h1 em{font-style:normal;color:var(--gold);}
+  .hero p{color:var(--muted);margin-top:22px;max-width:46ch;}
+  .hero p b{color:var(--ink);font-weight:600;}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;}
+  .btn{display:inline-block;font-family:var(--mono);font-size:14px;padding:15px 26px;text-decoration:none;border:1.5px solid var(--ink);transition:background .15s,color .15s,border-color .15s;}
+  .btn.solid{background:var(--ink);color:#fff;}
+  .btn.solid:hover{background:#1D3550;}
+  .btn:hover{border-color:var(--gold);color:var(--gold);}
+  .btn.solid:hover{color:#fff;border-color:#1D3550;}
+  .facts{font-family:var(--mono);font-size:11.5px;letter-spacing:1px;color:var(--muted);margin-top:18px;}
+  .facts span{white-space:nowrap;} .facts span+span::before{content:"·";margin:0 10px;color:var(--hair);}
+
+  .frame{border:1.5px solid var(--rule);background:#fff;display:block;text-decoration:none;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+  .frame .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;border-bottom:1px solid var(--hair);background:var(--wash);font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.5px;}
+  .frame .bar i{width:8px;height:8px;border-radius:50%;background:var(--hair);display:block;}
+  .frame .bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;}
+  a.frame:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(10,27,46,.13);}
+  a.frame:focus-visible,.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  .steps a{padding:26px 22px 24px;border-left:1px solid var(--hair);text-decoration:none;display:block;transition:background .15s;}
+  .steps a:first-child{border-left:none;padding-left:0;}
+  .steps a:hover{background:var(--wash);}
+  .steps .no{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:1px;}
+  .steps h3{font-size:19px;font-weight:600;letter-spacing:-.3px;margin-top:8px;}
+  .steps p{font-size:14px;color:var(--muted);margin-top:4px;}
+
+  section{padding:76px 0;}
+  h2{font-weight:700;font-size:clamp(28px,3.6vw,44px);letter-spacing:-1.2px;line-height:1.1;}
+  .lead{color:var(--muted);margin-top:16px;max-width:60ch;}
+
+  .tool{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:60px 0;border-top:1px solid var(--hair);}
+  .tool:first-of-type{border-top:none;}
+  .tool.flip .shot{order:2;}
+  .tool .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+  .tool h3{font-size:clamp(24px,2.8vw,34px);font-weight:700;letter-spacing:-.8px;line-height:1.15;margin-top:10px;}
+  .tool .what{color:var(--muted);margin-top:14px;max-width:48ch;}
+  .io{margin-top:22px;border-top:1px solid var(--hair);}
+  .io div{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:15px;}
+  .io dt,.io .k{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding-top:3px;}
+  .tool .cta{margin-top:24px;align-items:center;}
+  .tool .meta{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.5px;}
+
+  .honest{background:var(--ink);color:#fff;padding:64px 0;}
+  .honest .grid{display:grid;grid-template-columns:320px 1fr;gap:56px;}
+  .honest .kick{color:#9FB0C2;}
+  .honest h2{margin-top:14px;}
+  .honest ul{list-style:none;border-top:1px solid rgba(255,255,255,.18);}
+  .honest li{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.18);display:grid;grid-template-columns:150px 1fr;gap:20px;font-size:15.5px;color:#D5DEE7;}
+  .honest li b{font-family:var(--mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#E3C070;font-weight:500;padding-top:3px;}
+
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:1px solid var(--rule);}
+  .who div{padding:28px 28px 30px;border-left:1px solid var(--hair);}
+  .who div:first-child{border-left:none;padding-left:0;}
+  .who h3{font-size:20px;font-weight:600;letter-spacing:-.3px;}
+  .who p{font-size:15px;color:var(--muted);margin-top:8px;}
+  .who a{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px;}
+  .who a:hover{color:var(--gold);}
+
+  .close{padding:80px 0 88px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;}
+  .close h2{max-width:16ch;}
+  .close p{color:var(--muted);margin-top:14px;max-width:46ch;}
+  footer{padding:24px 0 44px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted);}
+
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .rv.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none;transition:none;} html{scroll-behavior:auto;} a.frame:hover{transform:none;}}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:36px;padding:44px 0;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .steps a{padding-left:0;border-left:none;border-top:1px solid var(--hair);}
+    .steps a:nth-child(-n+2){border-top:none;}
+    .steps a:nth-child(even){padding-left:20px;border-left:1px solid var(--hair);}
+    .tool{grid-template-columns:1fr;gap:26px;padding:44px 0;}
+    .tool.flip .shot{order:0;}
+    .honest .grid{grid-template-columns:1fr;gap:28px;}
+    .who{grid-template-columns:1fr;}
+    .who div{border-left:none;padding-left:0;border-top:1px solid var(--hair);}
+    .who div:first-child{border-top:none;}
+    .close{grid-template-columns:1fr;gap:26px;padding:56px 0;}
+    section{padding:56px 0;}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 22px;}
+    header{flex-wrap:wrap;}
+    nav{gap:14px;justify-content:flex-start;}
+    .markimg{height:52px;}
+    .honest li{grid-template-columns:1fr;gap:4px;}
+    .io div{grid-template-columns:1fr;gap:2px;}
+    .btn{padding:14px 20px;font-size:13px;}
+  }
+  /* ---- frost theme (reference: prototype/assets/site.css) ---- */
+  html{background:var(--paper);}
+  body{background:linear-gradient(117deg,#FCFDFE 19%,#EDF5FB 100%) fixed;}
+  ::selection{background:var(--brand);color:#fff;}
+  .rule{border-top-width:1px;}
+  .hero h1 em{color:var(--brand);}
+  .btn{border:1px solid #799AB5;border-radius:3px;color:var(--brand);font-weight:600;background:transparent;}
+  .btn:hover{background:var(--bluewash);border-color:#799AB5;color:var(--brand);}
+  .btn.solid{background:var(--goldfill);color:var(--ink);border-color:transparent;}
+  .btn.solid:hover{background:#F6D083;color:var(--ink);border-color:transparent;}
+  :focus-visible{outline-color:var(--brand);}
+  nav a:hover,.who a:hover{color:var(--brand);}
+  nav a.on,.who a{border-bottom-color:var(--goldline);}
+  .frame{border:1px solid var(--rule);border-radius:5px;box-shadow:var(--shadow);}
+  a.frame:hover{box-shadow:0 20px 52px #234e7226;}
+  a.frame:focus-visible,.btn:focus-visible,nav a:focus-visible{outline-color:var(--brand);}
+  .honest{background:var(--bluewash);color:var(--ink);border-block:1px solid var(--hair);}
+  .honest .kick{color:var(--muted);}
+  .honest ul,.honest li{border-color:#B8CDDB;}
+  .honest li{color:var(--muted);}
+  .honest li b{color:var(--gold);}
+  /* ---- header navigation: one pattern on every page, both languages ---- */
+  header{gap:20px;}
+  .topnav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;font-family:var(--sans);font-size:14.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);}
+  .topnav a{position:relative;padding:9px 12px;border-radius:3px;border-bottom:none;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .15s,background .15s;}
+  .topnav a:hover{color:var(--ink);}
+  .topnav a.on{color:var(--ink);border-bottom:none;padding-bottom:9px;}
+  .topnav a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--goldline);}
+  .topnav .lang{display:inline-flex;margin:0 8px 0 12px;border:1px solid var(--rule);border-radius:3px;overflow:hidden;font-size:13px;line-height:1.4;}
+  .topnav .lang a,.topnav .lang span{padding:6px 11px;border-radius:0;}
+  .topnav .lang span{background:var(--bluewash);color:var(--ink);font-weight:600;}
+  .topnav .lang a:hover{background:var(--frost);}
+  .topnav a.navcta{padding:9px 16px;background:var(--goldfill);color:var(--ink);font-weight:600;}
+  .topnav a.navcta:hover{background:#F6D083;color:var(--ink);}
+  @media (max-width:760px){.topnav .hide-m{display:none;}}
+  @media (max-width:520px){
+    header{flex-wrap:wrap;}
+    .topnav{width:100%;justify-content:flex-start;gap:0;margin-left:-8px;}
+    .topnav a{padding:9px 8px;} .topnav a.on::after{left:8px;right:8px;}
+    .topnav .lang{margin-left:auto;margin-right:0;} .topnav a.navcta{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="lockup" href="/">
+      <img src="/assets/cavus-mark-trans-forlight.svg" alt="Cavus Photonics" class="markimg">
+      <span class="words"><span class="zh">空芯光子</span><span class="n">CAVUS</span><span class="s">PHOTONICS</span></span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="/">Company</a>
+      <a href="/solution/" class="on" aria-current="page">Solution</a>
+      <a class="hide-m" href="/#s-contact">Contact</a>
+      <span class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="/zh/solution/" lang="zh-Hans" hreflang="zh-Hans">中文</a></span>
+      <a class="navcta" href="#tools">Try the tools</a>
+    </nav>
+  </header>
+  <hr class="rule">
+
+  <div class="hero">
+    <div>
+      <span class="kick">Our solution · four design tools · open in your browser</span>
+      <h1>Design the link <em>before you build it.</em></h1>
+      <p>Hollow-core fibre carries light through air, about <b>32% faster</b> than glass. Whether it pays on your route depends on the fibre, the joint to your existing network, and the workload at each end. We built a model for each, and you can run all of them now.</p>
+      <div class="cta">
+        <a class="btn solid" href="#tools">Try the tools ↓</a>
+        <a class="btn" href="/spec.html">Start with a link spec ↗</a>
+      </div>
+      <div class="facts"><span>No sign-up</span><span>Nothing to install</span><span>About one minute each</span></div>
+    </div>
+    <a class="frame" href="/fab.html" aria-label="Open CavusFab, the fibre design engine">
+      <div class="bar"><i></i><i></i><i></i><span>cavusphotonics.com/fab.html</span></div>
+      <img src="/assets/solution/fab.jpg" width="1600" height="1000" alt="CavusFab screen: a hollow-core fibre cross-section in 3D, geometry sliders, and a predicted loss of 0.091 dB/km">
+    </a>
+  </div>
+
+  <div class="steps rv">
+    <a href="#spec"><span class="no">01 · DESCRIBE</span><h3>CavusSpec</h3><p>Route, traffic and budget in. Quantities and a loss and delay budget out.</p></a>
+    <a href="#fab"><span class="no">02 · DESIGN</span><h3>CavusFab</h3><p>Choose the fibre geometry. See where it transmits and how it bends.</p></a>
+    <a href="#sim"><span class="no">03 · JOIN</span><h3>CavusSim</h3><p>Model the joint between hollow-core and the glass fibre you already have.</p></a>
+    <a href="#compute"><span class="no">04 · PROVE</span><h3>Compute twin</h3><p>See what lower delay does to GPU utilisation across two sites.</p></a>
+  </div>
+
+  <section id="tools">
+    <span class="kick">The tools</span>
+    <h2 style="margin-top:14px;">One workflow. Four things you can run today.</h2>
+    <p class="lead">Each tool answers one question an engineer asks before committing to a hollow-core link. Open one, change a number, and watch the result move.</p>
+
+    <div class="tool rv" id="spec" style="margin-top:28px;">
+      <a class="frame shot" href="/spec.html" aria-label="Open CavusSpec">
+        <div class="bar"><i></i><i></i><i></i><span>cavusphotonics.com/spec.html</span></div>
+        <img loading="lazy" src="/assets/solution/spec.jpg" width="1600" height="1000" alt="CavusSpec screen: a 100 metre trunk channel with 2,400 metres of cable to order and a channel loss of 0.74 dB">
+      </a>
+      <div>
+        <span class="tag">01 · Describe the link</span>
+        <h3>CavusSpec: from a requirement to a specification a factory can build.</h3>
+        <p class="what">Describe a cabling job, or paste the clause from a tender. Glass and hollow-core are compared side by side whenever the distance makes hollow-core worth a look.</p>
+        <div class="io">
+          <div><span class="k">You enter</span><span>Cable type, number of links, route length, connectors, application</span></div>
+          <div><span class="k">You get</span><span>Quantities, loss and delay budget, engineering checks, a tender specification and a build sheet as PDF</span></div>
+          <div><span class="k">Start with</span><span>The “Data hall trunks” preset, then “Two sites · 40 km”</span></div>
+        </div>
+        <div class="cta"><a class="btn solid" href="/spec.html">Open CavusSpec ↗</a><span class="meta">English · 简体中文</span></div>
+      </div>
+    </div>
+
+    <div class="tool flip rv" id="fab">
+      <a class="frame shot" href="/fab.html" aria-label="Open CavusFab">
+        <div class="bar"><i></i><i></i><i></i><span>cavusphotonics.com/fab.html</span></div>
+        <img loading="lazy" src="/assets/solution/fab.jpg" width="1600" height="1000" alt="CavusFab screen: 3D fibre cross-section with sliders for tube count, membrane thickness and core radius">
+      </a>
+      <div>
+        <span class="tag">02 · Design the fibre</span>
+        <h3>CavusFab: change the glass by a fraction of a micron and see what happens.</h3>
+        <p class="what">Start from a published record fibre. Move the membrane thickness, core size or tube count and the transmission window, loss estimate and bend limit update as you drag. An optimiser searches about 4,000 geometries for you.</p>
+        <div class="io">
+          <div><span class="k">You enter</span><span>Tube count, membrane thickness, core radius, tube size, wavelength</span></div>
+          <div><span class="k">You get</span><span>Transmission windows, loss estimate, bend radius, manufacturability checks, a fibre spec and draw recipe as PDF</span></div>
+          <div><span class="k">Start with</span><span>The DNANF preset, then drag “Membrane thickness”</span></div>
+        </div>
+        <div class="cta"><a class="btn solid" href="/fab.html">Open CavusFab ↗</a><span class="meta">English · 简体中文</span></div>
+      </div>
+    </div>
+
+    <div class="tool rv" id="sim">
+      <a class="frame shot" href="/sim.html" aria-label="Open CavusSim">
+        <div class="bar"><i></i><i></i><i></i><span>cavusphotonics.com/sim.html</span></div>
+        <img loading="lazy" src="/assets/solution/sim.jpg" width="1600" height="1000" alt="CavusSim screen: a 3D view of two fibres joined, with a predicted insertion loss of 0.27 dB">
+      </a>
+      <div>
+        <span class="tag">03 · Join it to your network</span>
+        <h3>CavusSim: the joint decides whether the link works.</h3>
+        <p class="what">Butt a hollow-core fibre straight onto standard fibre and about 2 dB is lost. The right adapter brings that to a fraction of a decibel. Pick two fibres and an adapter, then add the misalignment a real assembly line would give you.</p>
+        <div class="io">
+          <div><span class="k">You enter</span><span>Two fibre types, adapter approach, lateral offset, tilt, gap</span></div>
+          <div><span class="k">You get</span><span>Predicted insertion loss, tolerance curves for four adapter approaches, a junction spec as PDF</span></div>
+          <div><span class="k">Start with</span><span>“Direct butt”, then “Matched taper”, then drag “Lateral offset”</span></div>
+        </div>
+        <div class="cta"><a class="btn solid" href="/sim.html">Open CavusSim ↗</a><span class="meta">English</span></div>
+      </div>
+    </div>
+
+    <div class="tool flip rv" id="compute">
+      <a class="frame shot" href="/story.html?s=4" aria-label="Open the compute twin">
+        <div class="bar"><i></i><i></i><i></i><span>cavusphotonics.com/story.html</span></div>
+        <img loading="lazy" src="/assets/solution/compute.jpg" width="1600" height="1000" alt="Compute twin screen: two data halls in 3D joined by a fibre, with GPUs shown as blue blocks">
+      </a>
+      <div>
+        <span class="tag">04 · Prove where it pays</span>
+        <h3>Compute twin: two data halls, one cluster, any distance.</h3>
+        <p class="what">When GPUs in two buildings train one model, every step waits for the link between them. Set the distance, switch between glass and hollow-core, and watch how long the GPUs sit idle.</p>
+        <div class="io">
+          <div><span class="k">You enter</span><span>Distance, fibre type, transceiver grade, compute time per step</span></div>
+          <div><span class="k">You get</span><span>Step time, GPU utilisation, and an editable estimate of power and capacity recovered</span></div>
+          <div><span class="k">Start with</span><span>100 km, then switch 玻璃 (glass) to 空芯 (hollow-core)</span></div>
+        </div>
+        <div class="cta"><a class="btn solid" href="/story.html?s=4">Open the compute twin ↗</a><span class="meta">简体中文 · English version in progress</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="honest">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rv">
+        <span class="kick">Read before you rely on a number</span>
+        <h2>What these tools are, and what they are not.</h2>
+      </div>
+      <ul class="rv">
+        <li><b>What they are</b><span>Engineering models built from published physics and calibrated to published record fibres and junction results.</span></li>
+        <li><b>What is exact</b><span>Where a fibre transmits. Window positions follow from the membrane thickness by thin-film physics.</span></li>
+        <li><b>What is an estimate</b><span>Absolute loss values, and every money figure in the compute twin. The further a design is from the calibration fibre, the wider the error.</span></li>
+        <li><b>Not done yet</b><span>We have not checked the models against our own measurements. Bench measurements of real junctions begin in 2027, and the results will be published next to the predictions.</span></li>
+        <li><b>How to use them</b><span>For first-pass sizing and for comparing options. Every document they export is a draft for an engineer to review.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <span class="kick">Where to start</span>
+    <h2 style="margin-top:14px;">Pick the tool that matches your job.</h2>
+    <div class="who rv">
+      <div>
+        <h3>System integrators and cabling engineers</h3>
+        <p>You have a route and a tender to answer. Get quantities, a loss budget and the documents in a few clicks.</p>
+        <a href="/spec.html">Open CavusSpec ↗</a>
+      </div>
+      <div>
+        <h3>Data-centre and AI infrastructure teams</h3>
+        <p>You are deciding how far apart two sites can be. See what delay does to utilisation before you choose the site.</p>
+        <a href="/story.html?s=4">Open the compute twin ↗</a>
+      </div>
+      <div>
+        <h3>Photonics and fibre researchers</h3>
+        <p>You know this physics better than we do. Push the models to their limits and tell us where they break.</p>
+        <a href="/fab.html">Open CavusFab ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+  <div class="close">
+    <div>
+      <h2>Try it. Then tell us where it is wrong.</h2>
+      <p>The tools get better when people who build networks and draw fibre push on them. If a number looks off, or a feature is missing for your job, we want to hear it.</p>
+    </div>
+    <div class="cta" style="margin-top:0;">
+      <a class="btn solid" href="https://www.linkedin.com/in/jordanwongchiyung/">Message us on LinkedIn ↗</a>
+      <a class="btn" href="/">About the company</a>
+    </div>
+  </div>
+
+  <hr class="rule thin">
+  <footer>
+    <span>© 2026 CAVUS PHOTONICS · HONG KONG</span>
+    <span>CAVUS (LA.) — HOLLOW · 空芯光子</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e => io.observe(e));
+})();
+</script>
+<script src="/assets/flow.js?v=1" defer></script>
+</body>
+</html>
