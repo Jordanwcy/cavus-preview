@@ -196,6 +196,7 @@
     .topnav .lang{margin-left:auto;margin-right:0;} .topnav a.navcta{display:none;}
   }
 </style>
+<script>if(/\/index\.html$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/index\.html$/,"")+location.search+location.hash);</script>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -203,12 +204,12 @@
 <div class="wrap">
 
   <header>
-    <a class="lockup" href="#">
+    <a class="lockup" href="./">
       <img src="assets/cavus-mark-trans-forlight.svg" alt="Cavus Photonics mark" class="markimg">
       <span class="words"><span class="zh">空芯光子</span><span class="n">CAVUS</span><span class="s">PHOTONICS</span></span>
     </a>
     <nav class="topnav" aria-label="Main">
-      <a href="#" class="on" aria-current="page">Company</a>
+      <a href="./" class="on" aria-current="page">Company</a>
       <a href="solution.html">Solution</a>
       <a class="hide-m" href="#s-contact">Contact</a>
       <span class="lang" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="zh.html" lang="zh-Hans" hreflang="zh-Hans">中文</a></span>
