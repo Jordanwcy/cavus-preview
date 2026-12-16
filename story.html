@@ -35,7 +35,21 @@
 #nav{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}#nav button{flex:1;border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px;cursor:pointer;font-size:13px;color:var(--ink)}#nav button.p{background:var(--navy);color:#fff;border-color:var(--navy)}
 #foot{padding:8px 18px;font-size:11px;color:var(--mut);border-top:1px solid var(--line)}
 @media (max-width:900px){#app{grid-template-columns:1fr;grid-template-rows:55vh 45vh}#panel{border-left:0;border-top:1px solid var(--line)}#ctl{width:210px}}
-</style></head><body>
+</style><!--SEO-->
+<meta name="description" content="Cavus Photonics 算力孪生：两个数据中心、一个集群。设定距离，在玻璃光纤与空芯光纤之间切换，查看时延如何影响 GPU 利用率。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://cavusphotonics.com/story.html">
+<meta property="og:site_name" content="Cavus Photonics">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cavus Photonics · 为什么需要空芯光纤 · 3D 数字孪生">
+<meta property="og:description" content="Cavus Photonics 算力孪生：两个数据中心、一个集群。设定距离，在玻璃光纤与空芯光纤之间切换，查看时延如何影响 GPU 利用率。">
+<meta property="og:url" content="https://cavusphotonics.com/story.html">
+<meta property="og:image" content="https://cavusphotonics.com/assets/solution/compute.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://cavusphotonics.com/story.html", "url": "https://cavusphotonics.com/story.html", "name": "Cavus Photonics · 为什么需要空芯光纤 · 3D 数字孪生", "inLanguage": "zh-Hans", "isPartOf": {"@id": "https://cavusphotonics.com/#site"}, "about": {"@id": "https://cavusphotonics.com/#org"}, "dateModified": "2026-12-16", "description": "Cavus Photonics 算力孪生：两个数据中心、一个集群。设定距离，在玻璃光纤与空芯光纤之间切换，查看时延如何影响 GPU 利用率。"}, {"@type": "WebApplication", "name": "Compute twin", "url": "https://cavusphotonics.com/story.html", "description": "Two data halls, one GPU cluster: set the distance, switch between glass and hollow-core fibre, and see step time and GPU utilisation.", "applicationCategory": "EngineeringApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "publisher": {"@id": "https://cavusphotonics.com/#org"}}]}</script>
+<!--/SEO-->
+</head><body>
 <div id="app">
 <div id="view"><canvas id="c3d"></canvas>
 <div id="hud"><div class="m" data-k="step"><small>每步时间 ⓘ</small><b id="hStep">—</b></div><div class="m" data-k="util"><small>GPU 利用率 ⓘ</small><b id="hUtil">—</b></div><div class="m" data-k="gain" style="border-color:#B8891F"><small>有效算力 vs 基准 ⓘ</small><b id="hGain">—</b></div><div class="m" data-k="pow"><small>机房 A 电力 ⓘ</small><b id="hPow">—</b></div><div class="m" id="hSaveBox" data-k="save" style="border-color:#B8891F"><small>相对基准，每年节省 ⓘ</small><b id="hSave">—</b></div></div>

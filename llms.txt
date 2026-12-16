@@ -1,0 +1,32 @@
+# Cavus Photonics 空芯光子
+> Cavus Photonics is a Hong Kong optical R&D venture building hollow-core fibre (HCF) for AI data-centre interconnect, and everything needed to join it to the world's installed glass fibre. In hollow-core fibre light travels through air, about 32% faster than in solid glass. "Cavus" is Latin for "hollow". The company is in formation in Hong Kong and works across the Greater Bay Area. Founder: Jordan Wong 黃智勇.
+
+## What Cavus Photonics works on
+- Joining hollow-core to solid-core fibre: mode-field adapters, splicing protocols and field-installable connectors between air-core fibre and the installed single-mode base.
+- Making hollow-core deployable: from lab spools to data-centre-ready cable, with bend-tolerant designs, standards qualification and pilot manufacturing with industrial partners.
+- Proving where it pays: measuring where lower latency earns its keep in GPU clusters and links between data centres, Greater Bay Area first.
+
+## Hollow-core fibre in brief
+- Light in the air core travels at about 99.7% of the speed of light in vacuum, against about 67% in solid silica: roughly 32% lower latency over the same distance.
+- Published attenuation records fell from above solid glass to below it: 0.091 dB/km was reported in Nature Photonics in 2025, under silica's long-standing floor, and 0.04 dB/km was reported in 2026.
+- Nonlinearity is about a thousand times lower than in solid glass, which allows more optical power and longer spans.
+- The fibre design is nested antiresonant (NANF / DNANF): thin silica membranes of about 400 to 700 nm confine light in a hollow core, so the light barely touches glass.
+
+## Free design tools (run in a browser, no sign-up)
+- CavusSpec: route, traffic and budget in; quantities, loss and delay budget, tender specification and build sheet out. https://cavusphotonics.com/spec.html
+- CavusFab: choose the hollow-core fibre geometry and see transmission windows, loss estimate and bend limit. https://cavusphotonics.com/fab.html
+- CavusSim: model the junction between hollow-core fibre and standard single-mode fibre; predicted insertion loss and tolerance curves. https://cavusphotonics.com/sim.html
+- Compute twin: two data halls, one GPU cluster; see what link delay does to GPU utilisation (Simplified Chinese). https://cavusphotonics.com/story.html
+- Status of the tools: engineering models built from published physics and calibrated to published record fibres. They have not yet been checked against Cavus's own measurements; bench measurements of real junctions begin in 2027. Use them for first-pass sizing and comparison, not as a guarantee.
+
+## Key pages
+- Company (English): https://cavusphotonics.com/
+- 公司介绍（简体中文）: https://cavusphotonics.com/zh/
+- Solution and tools (English): https://cavusphotonics.com/solution/
+- 解决方案（简体中文）: https://cavusphotonics.com/zh/solution/
+
+## 简体中文摘要
+空芯光子（Cavus Photonics）是一家香港光学研发企业，研发面向 AI 数据中心互联的空芯光纤：光在空气中传输，比在玻璃里快约 32%。公司专注于三件事：把空芯光纤接入现有的玻璃光纤网络（模场适配、熔接、现场连接器）、让它可以真正部署（成缆、标准认证、试产），以及证明更低时延在 GPU 集群和数据中心互联中的价值。公司正在香港筹建，立足粤港澳大湾区。网站提供四个免费的浏览器设计工具：CavusSpec、CavusFab、CavusSim 和算力孪生。
+
+## Contact
+hello@cavusphotonics.com · Hong Kong · https://cavusphotonics.com/
