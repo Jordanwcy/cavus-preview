@@ -173,7 +173,7 @@
     junctions don't burn the link budget.</b> That is the layer Cavus owns.</p>
     <p class="note" style="margin-top:14px;max-width:720px;">REALITY CHECK — this is no longer theoretical: China Telecom + YOFC operate the world's
     longest commercial hollow-core route, 110 km Dongguan ↔ Hong Kong exchange data centres, at a record 0.93 ms round trip
-    (reported 2026). Carriers placed &gt;¥800M of hollow-core cable orders in 2026 — every one of those routes terminates
+    (in service since 2025). Chinese carriers placed several hollow-core cable tenders in 2026 — every one of those routes terminates
     into installed G.654.E / SMF at both ends.</p>
   </section>
 
@@ -315,7 +315,7 @@ sbtn.onclick=()=>{
 function findMax(fn,limit,lo,hi){for(let i=0;i<40;i++){const m=(lo+hi)/2;fn(m)<=limit?lo=m:hi=m;}return lo;}
 const RECIPES={
   butt:["⚠ Reference baseline only — NOT RECOMMENDED for deployment.","Strip, clean and flat-cleave both fibres (≤0.5° cleave angle).","Passive V-groove align to spec window; close gap to <5 µm.","Fusion splice at reduced arc power to protect the HCF microstructure.","Measure IL at 1550 nm; expect ~2 dB — baseline for comparison only."],
-  tec:["Strip and flat-cleave both fibres (≤0.5° cleave angle).","Thermally expand the SMF core (repeated low-power arc sweeps) until MFD matches the hollow-core mode (target below); verify expansion by far-field scan.","Active-align to the spec window in this sheet (monitor IL live at 1550 nm).","Fusion splice at reduced arc power; do not let the arc reach the HCF microstructure.","Optional: AR-treat the air interface if link budget requires (<0.05 dB gain).","Recoat, package with strain relief; proceed to qualification (§6)."],
+  tec:["Strip and flat-cleave both fibres (≤0.5° cleave angle).","Thermally expand the SMF core (repeated low-power arc sweeps) until MFD matches the hollow-core mode (target below); verify expansion by far-field scan.","Active-align to the spec window in this sheet (monitor IL live at 1550 nm).","Fusion splice at reduced arc power; do not let the arc reach the HCF microstructure.","Optional: AR-treat the air interface if link budget requires (removes roughly 0.15 dB of Fresnel loss per glass–air interface).","Recoat, package with strain relief; proceed to qualification (§6)."],
   grin:["Strip and flat-cleave both fibres; angle-polish SMF side 8° if return loss critical.","Select GRIN lens with magnification M = MFD_B / MFD_A (value below); AR-coat both faces.","Active-align lens between fibres to <0.5 µm lateral tolerance (live IL monitor).","UV-cure bond in alignment jig; verify IL before and after cure.","Package in rigid ferrule with strain relief; proceed to qualification (§6)."],
   taper:["Fusion splice SMF-28 to intermediate bridge fibre (standard recipe).","Adiabatically taper the bridge until its output MFD matches the hollow-core mode (target below); taper length ≥4 mm to stay adiabatic.","Angle-cleave the bridge output ~4° to suppress back-reflection.","Active-align to HCF within the spec window; bond or splice at low arc power.","Recoat and package; proceed to qualification (§6)."],
 };
